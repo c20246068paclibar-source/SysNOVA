@@ -1,93 +1,21 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 import About from "./index/section/About.astro";
 import Contact from "./index/section/Contact.astro";
 import Hero from "./index/section/Hero.astro";
 import Process from "./index/section/Process.astro";
 import Projects from "./index/section/Projects.astro";
 import Services from "./index/section/Services.astro";
-import Header from "../components/sections/header.astro";
-import Footer from "../components/sections/footer.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#f8f7f2" />
-		<meta name="description" content="Thoughtfully made tumblers for wherever the day takes you. Meet your new everyday favorite from Tumbler Co." />
-		<title>Tumbler Co. — Good days, good sips</title>
-	</head>
-	<body id="top">
-		<Header />
-
-		<main>
-			<Hero />
-			<Services />
-			<Projects />
-			<Process />
-			<About />
-			<Contact />
-			<section class="closing-note">
-				<span class="closing-star" aria-hidden="true">✳</span>
-				<p>Here’s to wherever today takes you.</p>
-				<a href="#shop">Take a tumbler along <span aria-hidden="true">↗</span></a>
-			</section>
-		</main>
-
-		<Footer />
-
-		<div class="toast" role="status" aria-live="polite"></div>
-
-		<script>
-			let bagCount = 0;
-			const bag = document.querySelector(".bag");
-			const count = document.querySelector(".bag-count");
-			const toast = document.querySelector(".toast");
-			let toastTimer: ReturnType<typeof setTimeout>;
-
-			document.querySelectorAll<HTMLButtonElement>(".add-button").forEach((button) => {
-				button.addEventListener("click", () => {
-					bagCount += 1;
-					count!.textContent = String(bagCount);
-					bag!.setAttribute("aria-label", `Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`);
-					toast!.textContent = `${button.dataset.product} added to your bag`;
-					toast!.classList.add("show");
-					clearTimeout(toastTimer);
-					toastTimer = setTimeout(() => toast!.classList.remove("show"), 2200);
-				});
-			});
-		</script>
-	</body>
-</html>
-
-<style>
-	@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
-
-	:global(:root) {
-		--font-display: "DM Serif Display";
-		--font-sans: "DM Sans";
-		font-family: var(--font-sans), sans-serif;
-		color: #233a32;
-		background: #f8f7f2;
-		font-synthesis: none;
-		text-rendering: optimizeLegibility;
-	}
-	:global(*) { box-sizing: border-box; }
-	:global(html) { scroll-behavior: smooth; }
-	:global(body) { min-width: 320px; margin: 0; }
-	:global(a) { color: inherit; text-decoration: none; }
-	:global(:focus-visible) { outline: 2px solid #bc7954; outline-offset: 4px; }
-	.closing-note { min-height: 169px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 9px; text-align: center; }
-	.closing-star { color: #bd8055; font-size: 18px; }
-	.closing-note p { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: 22px; }
-	.closing-note a { color: #68766c; font-size: 9px; }
-	.closing-note a span { margin-left: 4px; font-size: 15px; }
-	.toast { position: fixed; z-index: 5; right: 24px; bottom: 24px; padding: 13px 19px; background: #29473a; color: white; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
-	.toast.show { opacity: 1; transform: translateY(0); }
-	@media (prefers-reduced-motion: reduce) {
-		:global(*), :global(*::before), :global(*::after) { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-	}
-</style>
+<BaseLayout
+	title="SysNova — Custom Business Systems & Digital Solutions"
+	description="SysNova helps businesses work smarter with custom systems, database management, technical support, data analysis, and web and app development."
+>
+	<Hero />
+	<Services />
+	<Projects />
+	<Process />
+	<About />
+	<Contact />
+</BaseLayout>

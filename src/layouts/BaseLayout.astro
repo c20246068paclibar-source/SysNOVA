@@ -1,0 +1,57 @@
+---
+import Header from "../components/sections/header.astro";
+import Footer from "../components/sections/footer.astro";
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = "SysNova builds custom business systems, manages databases, provides technical support, and delivers clear data insights and digital experiences.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#ffffff" />
+		<meta name="application-name" content="SysNova" />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body id="top">
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
+
+	:global(:root) {
+		--font-display: "DM Serif Display";
+		--font-sans: "DM Sans";
+		font-family: var(--font-sans), sans-serif;
+		color: #181818;
+		background: #ffffff;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+	}
+	:global(*) { box-sizing: border-box; }
+	:global(html) { scroll-behavior: smooth; }
+	:global(body) { min-width: 320px; margin: 0; }
+	:global(a) { color: inherit; text-decoration: none; }
+	:global(:focus-visible) { outline: 2px solid #111111; outline-offset: 4px; }
+	@media (prefers-reduced-motion: reduce) {
+		:global(*), :global(*::before), :global(*::after) { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+	}
+</style>

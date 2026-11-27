@@ -1,38 +1,52 @@
 ---
-import Card from "../../../components/sections/card.astro";
-
-const products = [
-	{ name: "The Everyday", detail: "24 oz · Ceramic-lined", price: "$38", color: "seafoam", tag: "BEST SELLER" },
-	{ name: "The Daytrip", detail: "32 oz · Double-wall steel", price: "$44", color: "citrus", tag: "NEW COLOR" },
-	{ name: "The Little One", detail: "16 oz · Fits your cupholder", price: "$32", color: "clay", tag: "MADE FOR MORNINGS" },
+const solutions = [
+	{ number: "01", name: "Operations, in sync", detail: "Bring inventory, sales, and team workflows into one system designed for the way you work.", icon: "⌘" },
+	{ number: "02", name: "Data you can use", detail: "Turn organized business data into straightforward reports and helpful day-to-day insight.", icon: "▥" },
+	{ number: "03", name: "Digital, done right", detail: "Give customers and staff a better experience with websites and applications made for your needs.", icon: "↗" },
 ];
 ---
 
-<section class="shop-section" id="shop" aria-labelledby="shop-title">
+<section class="solutions-section" id="solutions" aria-labelledby="solutions-title">
 	<div class="section-heading">
-		<div><p class="eyebrow">YOUR EVERYDAY, UPGRADED</p><h2 id="shop-title">Pick your <em>plus-one.</em></h2></div>
-		<a class="text-link" href="#contact">Questions? Say hello <span aria-hidden="true">↗</span></a>
+		<div><p class="eyebrow">PRACTICAL DIGITAL SOLUTIONS</p><h2 id="solutions-title">Technology that<br /><em>works together.</em></h2></div>
+		<a class="text-link" href="#contact">Tell us what you need <span aria-hidden="true">↗</span></a>
 	</div>
-	<div class="product-grid">
-		{products.map((product) => <Card {...product} />)}
+	<div class="solution-grid">
+		{solutions.map((solution) => (
+			<article class="solution-card">
+				<div class="solution-top"><span>{solution.number} / SOLUTION</span><span class="solution-icon" aria-hidden="true">{solution.icon}</span></div>
+				<h3>{solution.name}</h3>
+				<p>{solution.detail}</p>
+				<a href="#contact" aria-label={`Discuss ${solution.name}`}>Explore this solution <span aria-hidden="true">↗</span></a>
+			</article>
+		))}
 	</div>
 </section>
 
 <style>
-	.shop-section { padding: 95px 11.5% 100px; }
+	.solutions-section { padding: 95px 11.5% 100px; }
 	.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 35px; }
-	.eyebrow { margin: 0 0 11px; color: #76847a; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+	.eyebrow { margin: 0 0 11px; color: #777777; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
 	h2 { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(38px, 4vw, 51px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
-	h2 em { color: #bc7954; font-weight: 400; }
-	.text-link { margin-bottom: 7px; padding-bottom: 8px; border-bottom: 1px solid #aeb8ac; color: #54645a; font-size: 10px; }
+	h2 em { color: #777777; font-weight: 400; }
+	.text-link { margin-bottom: 7px; padding-bottom: 8px; border-bottom: 1px solid #cccccc; color: #777777; font-size: 10px; }
 	.text-link span { margin-left: 9px; }
-	.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-	@media (max-width: 760px) { .shop-section { padding: 70px 6%; } .product-grid { gap: 14px; } }
+	.solution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+	.solution-card { min-height: 235px; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 20px; border: 1px solid #e5e5e5; transition: border-color .2s, transform .2s; }
+	.solution-card:hover { border-color: #999999; transform: translateY(-3px); }
+	.solution-top { width: 100%; display: flex; justify-content: space-between; align-items: center; color: #999999; font-size: 7px; letter-spacing: .12em; }
+	.solution-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #f1f1f1; color: #181818; font-size: 17px; }
+	.solution-card h3 { margin: 25px 0 8px; font-family: var(--font-display), Georgia, serif; font-size: 19px; font-weight: 400; }
+	.solution-card p { margin: 0 0 22px; color: #777777; font-size: 10px; line-height: 1.8; }
+	.solution-card a { display: flex; gap: 9px; align-items: center; margin-top: auto; font-size: 9px; font-weight: 600; }
+	.solution-card a span { font-size: 14px; }
+	@media (max-width: 760px) { .solutions-section { padding: 70px 6%; } .solution-grid { gap: 10px; } .solution-card { padding: 18px 14px; } }
 	@media (max-width: 560px) {
-		.shop-section { padding: 58px 7%; }
+		.solutions-section { padding: 58px 7%; }
 		.section-heading { align-items: start; gap: 12px; }
 		.section-heading h2 { font-size: 38px; }
 		.text-link { margin-top: 36px; white-space: nowrap; font-size: 9px; }
-		.product-grid { grid-template-columns: 1fr; gap: 29px; }
+		.solution-grid { grid-template-columns: 1fr; gap: 12px; }
+		.solution-card { min-height: 205px; padding: 20px; }
 	}
 </style>
