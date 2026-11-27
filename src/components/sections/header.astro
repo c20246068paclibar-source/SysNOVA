@@ -12,8 +12,35 @@
 		<a href="#about">About</a>
 		<a href="#contact">Contact</a>
 	</nav>
-	<a class="header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+	<div class="header-actions">
+		<a class="header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+		<button class="theme-toggle" type="button" aria-label="Toggle color theme">
+			<span class="theme-icon" aria-hidden="true">☾</span>
+		</button>
+	</div>
 </header>
+
+<script>
+	const themeToggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
+	const themeIcon = themeToggle?.querySelector<HTMLElement>(".theme-icon");
+
+	if (themeToggle && themeIcon) {
+		const updateThemeToggle = () => {
+			const isDark = document.documentElement.dataset.theme === "dark";
+			themeIcon.textContent = isDark ? "☀" : "☾";
+			themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+		};
+
+		updateThemeToggle();
+		themeToggle.addEventListener("click", () => {
+			const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+			document.documentElement.dataset.theme = theme;
+			localStorage.setItem("sysnova-theme", theme);
+			document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#121212" : "#ffffff");
+			updateThemeToggle();
+		});
+	}
+</script>
 
 <style>
 	.announcement { min-height: 34px; display: flex; justify-content: center; align-items: center; gap: 9px; background: #111111; color: white; font-size: 10px; letter-spacing: .075em; }
@@ -23,13 +50,17 @@
 	.site-header nav { display: flex; gap: 30px; margin-left: 32px; }
 	.site-header nav a, .header-cta { font-size: 11px; font-weight: 500; transition: color .2s ease; }
 	.site-header nav a:hover, .header-cta:hover { color: #777777; }
+	.header-actions { display: flex; align-items: center; gap: 18px; }
 	.header-cta { display: flex; align-items: center; gap: 9px; }
 	.header-cta span { font-size: 15px; }
+	.theme-toggle { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #cccccc; border-radius: 50%; background: transparent; color: #181818; font: inherit; font-size: 17px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+	.theme-toggle:hover { background: #f1f1f1; }
 	@media (max-width: 760px) {
 		.site-header { height: 68px; padding-inline: 5%; }
 		.brand, .brand img { width: 155px; }
 		.site-header nav { gap: 16px; margin: 0; }
 		.site-header nav a { font-size: 10px; }
+		.header-actions { gap: 12px; }
 	}
 	@media (max-width: 560px) {
 		.announcement { padding: 0 8px; font-size: 8px; }

@@ -6,32 +6,11 @@
 		<a class="button button-dark" href="#services">Explore our services <span aria-hidden="true">↗</span></a>
 		<div class="hero-note"><span class="mini-stars" aria-hidden="true">✳ ✳ ✳ ✳ ✳</span><span>Technology shaped around your business</span></div>
 	</div>
-
-	<div class="hero-art" aria-label="Business dashboard preview with sales, inventory, and team information" role="img">
-		<div class="dashboard-window">
-			<div class="dashboard-bar"><span></span><span></span><span></span><strong>SYSNOVA / OVERVIEW</strong></div>
-			<div class="dashboard-body">
-				<aside class="dashboard-sidebar"><b>SN</b><i></i><i></i><i></i><i></i></aside>
-				<div class="dashboard-content">
-					<div class="dashboard-title"><span>Good morning</span><b>Business overview</b></div>
-					<div class="metric-row">
-						<div class="metric"><span>SALES</span><b>$24,680</b><i>+12.8%</i></div>
-						<div class="metric"><span>INVENTORY</span><b>1,284</b><i>In stock</i></div>
-						<div class="metric"><span>TEAM</span><b>18</b><i>Members</i></div>
-					</div>
-					<div class="chart-card"><span>Sales activity</span><div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-					<div class="dashboard-foot"><span>Everything connected.</span><b>● SYSTEMS ONLINE</b></div>
-				</div>
-			</div>
-		</div>
-		<div class="floating-note"><span class="note-icon">↗</span><span>One clear view<br /><strong>of your business</strong></span></div>
-		<span class="art-caption">SYSNOVA / BUSINESS SYSTEMS</span>
-	</div>
 </section>
 
 <style>
-	.hero { min-height: 610px; display: grid; grid-template-columns: 1fr 1.03fr; gap: 6%; align-items: center; padding: 60px 9% 72px 11%; overflow: hidden; }
-	.hero-copy { position: relative; z-index: 1; padding-bottom: 3px; }
+	.hero { min-height: 510px; display: flex; align-items: center; padding: 60px 11%; }
+	.hero-copy { position: relative; z-index: 1; max-width: 580px; padding-bottom: 3px; }
 	.eyebrow { margin: 0 0 20px; color: #777777; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
 	.eyebrow-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #111111; vertical-align: 1px; }
 	h1 { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(56px, 6.1vw, 81px); font-weight: 400; letter-spacing: -.045em; line-height: .99; }
@@ -43,50 +22,13 @@
 	.button-dark:hover { background: #333333; }
 	.hero-note { display: flex; align-items: center; gap: 11px; margin-top: 37px; color: #777777; font-size: 10px; }
 	.mini-stars { color: #111111; letter-spacing: 3px; font-size: 11px; }
-	.hero-art { position: relative; min-height: 470px; display: grid; place-items: center; overflow: hidden; background: #f1f1f1; }
-	.dashboard-window { position: relative; width: min(94%, 520px); overflow: hidden; border: 1px solid #e4e4e4; border-radius: 8px; background: #ffffff; box-shadow: 0 24px 60px rgba(17,17,17,.12); transform: rotate(-2deg); }
-	.dashboard-bar { height: 34px; display: flex; align-items: center; gap: 5px; padding: 0 12px; border-bottom: 1px solid #eeeeee; }
-	.dashboard-bar > span { width: 6px; height: 6px; border-radius: 50%; background: #cccccc; }
-	.dashboard-bar strong { margin-left: auto; color: #999999; font-size: 7px; letter-spacing: .12em; }
-	.dashboard-body { min-height: 286px; display: grid; grid-template-columns: 42px 1fr; }
-	.dashboard-sidebar { display: flex; flex-direction: column; align-items: center; gap: 19px; padding: 13px 0; background: #171717; }
-	.dashboard-sidebar b { display: grid; width: 21px; height: 21px; place-items: center; border: 1px solid #555555; border-radius: 6px; color: white; font-size: 7px; }
-	.dashboard-sidebar i { width: 11px; height: 11px; border: 1px solid #888888; border-radius: 3px; }
-	.dashboard-content { padding: 20px 19px 13px; }
-	.dashboard-title { display: flex; flex-direction: column; gap: 4px; }
-	.dashboard-title span { color: #999999; font-size: 8px; }
-	.dashboard-title b { font-size: 13px; font-weight: 600; }
-	.metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
-	.metric { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; border: 1px solid #eeeeee; border-radius: 4px; }
-	.metric span { color: #999999; font-size: 6px; letter-spacing: .1em; }
-	.metric b { font-size: 12px; }
-	.metric i { color: #658a6b; font-size: 7px; font-style: normal; }
-	.chart-card { margin-top: 11px; padding: 10px 10px 0; border: 1px solid #eeeeee; border-radius: 4px; }
-	.chart-card > span { color: #777777; font-size: 7px; }
-	.chart { height: 63px; display: flex; align-items: end; gap: 6px; margin-top: 8px; border-bottom: 1px solid #eeeeee; }
-	.chart i { flex: 1; border-radius: 2px 2px 0 0; background: #d7dfd8; }
-	.chart i:nth-child(1) { height: 36%; } .chart i:nth-child(2) { height: 49%; } .chart i:nth-child(3) { height: 43%; } .chart i:nth-child(4) { height: 65%; } .chart i:nth-child(5) { height: 54%; } .chart i:nth-child(6) { height: 79%; } .chart i:nth-child(7) { height: 68%; } .chart i:nth-child(8) { height: 91%; } .chart i:nth-child(9) { height: 82%; background: #829986; }
-	.dashboard-foot { display: flex; justify-content: space-between; margin-top: 10px; color: #999999; font-size: 7px; }
-	.dashboard-foot b { color: #658a6b; font-size: 6px; letter-spacing: .08em; }
-	.floating-note { position: absolute; right: 4%; bottom: 49px; display: flex; align-items: center; gap: 11px; padding: 13px 15px; background: #ffffff; box-shadow: 0 8px 24px rgba(17,17,17,.08); color: #777777; font-size: 9px; line-height: 1.7; }
-	.floating-note strong { color: #181818; font-weight: 600; }
-	.note-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #dedede; color: #111111; font-size: 13px; }
-	.art-caption { position: absolute; bottom: 22px; left: 25px; color: #777777; font-size: 8px; letter-spacing: .15em; }
 	@media (max-width: 760px) {
-		.hero { grid-template-columns: 1fr 1fr; gap: 3%; padding: 48px 6% 52px; min-height: 520px; }
-		.hero-art { min-height: 390px; }
-		.dashboard-content { padding: 16px 12px 11px; }
-		.floating-note { right: 3%; bottom: 39px; }
+		.hero { padding: 48px 7%; min-height: 470px; }
 	}
 	@media (max-width: 560px) {
-		.hero { grid-template-columns: 1fr; padding: 46px 7% 36px; gap: 32px; }
+		.hero { padding: 46px 7% 56px; min-height: 0; }
 		h1 { font-size: 64px; }
 		.hero-description { max-width: 320px; }
 		.hero-note { margin-top: 22px; }
-		.hero-art { min-height: 360px; }
-		.dashboard-window { width: 96%; }
-		.dashboard-body { min-height: 265px; }
-		.dashboard-content { padding-inline: 10px; }
-		.floating-note { bottom: 28px; }
 	}
 </style>

@@ -8,6 +8,8 @@ const supportEmail = "hello@sysnova.com";
 		<h2 id="contact-title">What does your<br /><em>business need?</em></h2>
 		<p>Tell us what you’re trying to improve. We’ll talk through your needs and explore how the right systems or digital tools can help.</p>
 		<form class="contact-form" data-recipient={supportEmail}>
+			<label for="contact-name">Name</label>
+			<input id="contact-name" name="name" type="text" autocomplete="name" required />
 			<label for="contact-email">Your email</label>
 			<input id="contact-email" name="email" type="email" autocomplete="email" required />
 			<label for="contact-message">Message</label>
@@ -32,10 +34,11 @@ const supportEmail = "hello@sysnova.com";
 		event.preventDefault();
 
 		const formData = new FormData(form);
+		const name = String(formData.get("name"));
 		const email = String(formData.get("email"));
 		const message = String(formData.get("message"));
 		const recipient = form.dataset.recipient;
-		const body = `Reply to: ${email}\n\n${message}`;
+		const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
 		const subject = encodeURIComponent("Message from SysNova website");
 
 		window.location.href = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;

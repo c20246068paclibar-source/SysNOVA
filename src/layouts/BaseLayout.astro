@@ -24,6 +24,11 @@ const {
 		<meta name="application-name" content="SysNova" />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("sysnova-theme");
+			const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "light";
+			document.documentElement.dataset.theme = initialTheme;
+		</script>
 	</head>
 	<body id="top">
 		<Header />
@@ -43,14 +48,85 @@ const {
 		font-family: var(--font-sans), sans-serif;
 		color: #181818;
 		background: #ffffff;
+		color-scheme: light;
 		font-synthesis: none;
 		text-rendering: optimizeLegibility;
 	}
+	:global(html[data-theme="dark"]) {
+		color-scheme: dark;
+		background: #121212;
+		color: #eeeeee;
+	}
+	:global(html[data-theme="dark"] body) { background: #121212; color: #eeeeee; }
+	:global(html[data-theme="dark"] .site-header) { border-color: #363636; background: #151515; }
+	:global(html[data-theme="dark"] .site-header nav a:hover),
+	:global(html[data-theme="dark"] .header-cta:hover) { color: #bbbbbb; }
+	:global(html[data-theme="dark"] .brand img) { filter: invert(1); }
+	:global(html[data-theme="dark"] .theme-toggle) { border-color: #555555; color: #eeeeee; }
+	:global(html[data-theme="dark"] .theme-toggle:hover) { background: #292929; }
+	:global(html[data-theme="dark"] .site-footer) { border-color: #363636; }
+	:global(html[data-theme="dark"] .site-footer p),
+	:global(html[data-theme="dark"] .back-top),
+	:global(html[data-theme="dark"] .eyebrow),
+	:global(html[data-theme="dark"] h1 em),
+	:global(html[data-theme="dark"] h2 em),
+	:global(html[data-theme="dark"] .hero-description),
+	:global(html[data-theme="dark"] .hero-note),
+	:global(html[data-theme="dark"] .service-list p),
+	:global(html[data-theme="dark"] .service-number),
+	:global(html[data-theme="dark"] .text-link),
+	:global(html[data-theme="dark"] .solution-top),
+	:global(html[data-theme="dark"] .solution-card p),
+	:global(html[data-theme="dark"] .about-copy > p:not(.eyebrow)),
+	:global(html[data-theme="dark"] .contact-copy > p:not(.eyebrow)),
+	:global(html[data-theme="dark"] .form-note),
+	:global(html[data-theme="dark"] .contact-copy small) { color: #b5b5b5; }
+	:global(html[data-theme="dark"] .hero-art),
+	:global(html[data-theme="dark"] .about-art),
+	:global(html[data-theme="dark"] .contact) { background: #1d1d1d; }
+	:global(html[data-theme="dark"] .about) { background: #121212; }
+	:global(html[data-theme="dark"] .about-sun) { background: #303030; }
+	:global(html[data-theme="dark"] .about-message),
+	:global(html[data-theme="dark"] .service-icon),
+	:global(html[data-theme="dark"] .contact-note p),
+	:global(html[data-theme="dark"] .note-spark),
+	:global(html[data-theme="dark"] .contact-form label),
+	:global(html[data-theme="dark"] .contact-link) { color: #eeeeee; }
+	:global(html[data-theme="dark"] .about-stamp) { border-color: #777777; color: #bbbbbb; }
+	:global(html[data-theme="dark"] .solution-card) { border-color: #383838; }
+	:global(html[data-theme="dark"] .solution-card:hover) { border-color: #777777; }
+	:global(html[data-theme="dark"] .solution-icon),
+	:global(html[data-theme="dark"] .note-icon) { background: #353535; color: #eeeeee; }
+	:global(html[data-theme="dark"] .button-dark) { background: #eeeeee; color: #111111; }
+	:global(html[data-theme="dark"] .button-dark:hover) { background: #cccccc; }
+	:global(html[data-theme="dark"] .contact-form input),
+	:global(html[data-theme="dark"] .contact-form textarea) { border-color: #484848; background: #151515; color: #eeeeee; }
+	:global(html[data-theme="dark"] .contact-form button) { border-color: #eeeeee; background: #eeeeee; color: #111111; }
+	:global(html[data-theme="dark"] .contact-form button:hover) { background: transparent; color: #eeeeee; }
+	:global(html[data-theme="dark"] .contact-note) { background: #303030; }
+	:global(html[data-theme="dark"] .contact-note::before),
+	:global(html[data-theme="dark"] .contact-note::after) { border-color: rgba(255,255,255,.16); }
+	:global(html[data-theme="dark"] .contact-note em) { color: #b5b5b5; }
+	:global(html[data-theme="dark"] .dashboard-window),
+	:global(html[data-theme="dark"] .metric),
+	:global(html[data-theme="dark"] .chart-card),
+	:global(html[data-theme="dark"] .floating-note) { border-color: #383838; background: #222222; color: #eeeeee; }
+	:global(html[data-theme="dark"] .dashboard-bar) { border-color: #383838; }
+	:global(html[data-theme="dark"] .dashboard-title span),
+	:global(html[data-theme="dark"] .metric span),
+	:global(html[data-theme="dark"] .dashboard-foot),
+	:global(html[data-theme="dark"] .chart-card > span),
+	:global(html[data-theme="dark"] .floating-note) { color: #b5b5b5; }
+	:global(html[data-theme="dark"] .metric b),
+	:global(html[data-theme="dark"] .dashboard-title b),
+	:global(html[data-theme="dark"] .floating-note strong) { color: #eeeeee; }
+	:global(html[data-theme="dark"] .chart i) { background: #536858; }
+	:global(html[data-theme="dark"] .chart i:nth-child(9)) { background: #829986; }
 	:global(*) { box-sizing: border-box; }
 	:global(html) { scroll-behavior: smooth; }
 	:global(body) { min-width: 320px; margin: 0; }
 	:global(a) { color: inherit; text-decoration: none; }
-	:global(:focus-visible) { outline: 2px solid #111111; outline-offset: 4px; }
+	:global(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
 	@media (prefers-reduced-motion: reduce) {
 		:global(*), :global(*::before), :global(*::after) { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 	}
